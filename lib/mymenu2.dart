@@ -6,6 +6,7 @@ import 'services/avatar_service.dart';
 import 'services/theme_service.dart';
 import 'screens/DashboardScreen.dart';
 import 'screens/CNNScannerPage.dart';
+import 'screens/CNNKerasPage.dart';
 import 'screens/StockPredictionScreen.dart';
 
 class MyMenu2 extends StatefulWidget {
@@ -62,7 +63,7 @@ class _MyMenu2State extends State<MyMenu2> {
                 _loadAvatar();
               },
               child: Row(
-                children: [
+        children: [
                   ClipOval(
                     child: _avatarPath != null && File(_avatarPath!).existsSync()
                         ? Image.file(
@@ -110,7 +111,7 @@ class _MyMenu2State extends State<MyMenu2> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+            children: [ 
                         Text(
                           displayName,
                           style: const TextStyle(
@@ -119,7 +120,7 @@ class _MyMenu2State extends State<MyMenu2> {
                             fontWeight: FontWeight.bold,
                           ),
                           overflow: TextOverflow.ellipsis,
-                        ),
+            ),
                         const SizedBox(height: 4),
                         Text(
                           userEmail,
@@ -153,8 +154,17 @@ class _MyMenu2State extends State<MyMenu2> {
             children: [
               ListTile(
                 leading: const Icon(Icons.camera_alt),
-                title: const Text('Classification d\'Images'),
-                subtitle: const Text('ANN Model'),
+                title: const Text('Classification CNN'),
+                subtitle: const Text('CNN-model.keras'),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, '/cnn-keras');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library_outlined),
+                title: const Text('Classification ANN'),
+                subtitle: const Text('ann.tflite'),
                 onTap: () {
                   Navigator.pop(context);
                   Navigator.pushNamed(context, '/cnn-scanner');

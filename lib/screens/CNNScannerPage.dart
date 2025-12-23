@@ -41,9 +41,19 @@ class _CNNScannerPageState extends State<CNNScannerPage> {
     
     setState(() {
       _isLoading = false;
-      _isConnected = health['status'] == 'healthy' && health['model_loaded'] == true;
-      if (!_isConnected) {
-        _errorMessage = health['message'] ?? 'Cannot connect to server';
+      // Le serveur est connecté s'il répond (status == 'healthy')
+      final serverConnected = health['status'] == 'healthy';
+      // Le modèle ANN est chargé
+      final modelLoaded = health['ann_loaded'] == true;
+      
+      _isConnected = serverConnected && modelLoaded;
+      
+      if (!serverConnected) {
+        // Serveur non accessible
+        _errorMessage = health['message'] ?? 'Impossible de se connecter au serveur. Vérifiez que le backend est démarré.';
+      } else if (!modelLoaded) {
+        // Serveur accessible mais modèle non chargé
+        _errorMessage = 'Le modèle ANN TFLite n\'est pas chargé. Vérifiez que ann.tflite est dans backend/models/';
       }
     });
   }
@@ -128,11 +138,9 @@ class _CNNScannerPageState extends State<CNNScannerPage> {
       Map<String, dynamic> result;
       
       if (kIsWeb) {
-        // Pour Web, on doit créer un fichier temporaire ou envoyer les bytes
-        // Pour l'instant, on va utiliser une approche différente
-        result = await _apiService.predictBytes(_selectedImageBytes!);
+        result = await _apiService.predictAnnBytes(_selectedImageBytes!);
       } else {
-        result = await _apiService.predict(_selectedImage!);
+        result = await _apiService.predictAnn(_selectedImage!);
       }
       
       setState(() {
@@ -191,7 +199,7 @@ class _CNNScannerPageState extends State<CNNScannerPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scanner CNN'),
+        title: const Text('Classification ANN (TFLite)'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -222,7 +230,9 @@ class _CNNScannerPageState extends State<CNNScannerPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _isConnected ? 'Serveur connecté' : 'Serveur déconnecté',
+                            _isConnected
+                                ? 'Serveur connecté (ANN TFLite)'
+                                : 'Serveur déconnecté',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: _isConnected ? Colors.green : Colors.red,

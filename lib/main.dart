@@ -10,6 +10,7 @@ import 'screens/SignUpScreen.dart';
 import 'screens/ForgotPasswordScreen.dart';
 import 'screens/ProfileScreen.dart';
 import 'screens/CNNScannerPage.dart';
+import 'screens/CNNKerasPage.dart';
 import 'screens/DashboardScreen.dart';
 import 'screens/StockPredictionScreen.dart';
 import 'mymenu2.dart';
@@ -44,8 +45,8 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ThemeService()),
       ],
       child: AuthProvider(
-        authService: AuthService(),
-        child: const MyApp(),
+      authService: AuthService(),
+      child: const MyApp(),
       ),
     ),
   );
@@ -58,13 +59,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<ThemeService>(
       builder: (context, themeService, _) {
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
           title: 'Souma AI',
-          theme: ThemeData(
-            useMaterial3: true,
-            colorSchemeSeed: Colors.deepPurple,
-            brightness: Brightness.light,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.deepPurple,
+        brightness: Brightness.light,
             appBarTheme: const AppBarTheme(
               centerTitle: true,
               elevation: 0,
@@ -78,15 +79,16 @@ class MyApp extends StatelessWidget {
               centerTitle: true,
               elevation: 0,
             ),
-          ),
+      ),
           themeMode: themeService.themeMode,
-          initialRoute: '/signin',
-          routes: {
-            '/signin': (_) => const SignInScreen(),
-            '/signup': (_) => const SignUpScreen(),
+      initialRoute: '/signin',
+      routes: {
+        '/signin': (_) => const SignInScreen(),
+        '/signup': (_) => const SignUpScreen(),
             '/forgot-password': (_) => const ForgotPasswordScreen(),
             '/profile': (_) => const ProfileScreen(),
             '/cnn-scanner': (_) => const CNNScannerPage(),
+            '/cnn-keras': (_) => const CNNKerasPage(),
             '/stock-prediction': (_) => const StockPredictionScreen(),
             '/dashboard': (_) => const DashboardScreen(),
             '/home': (_) => const DashboardScreen(),

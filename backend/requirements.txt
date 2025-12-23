@@ -2,6 +2,8 @@ flask==2.3.3
 flask-cors==4.0.0
 tensorflow>=2.15.0
 pillow>=10.0.0
+pandas>=2.0.0
+openpyxl>=3.1.0
 # numpy sera installé sans version spécifique pour utiliser les wheels précompilés
 # Installez avec: pip install numpy
 
